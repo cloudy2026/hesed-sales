@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>업체 품목 마진율 계산기</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-kind="margin">
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><img src="katsu-hesed.svg" alt="카츠헤세드" width="142" height="22"><span>업체 품목 마진율 계산기</span></div>
+      <div class="top-actions">
+        <span id="save-status" role="status">장부를 불러오는 중</span>
+        <button class="tool" id="theme" type="button">블랙 모드</button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="목록">
+      <div class="sidebar-heading"><h2 id="list-label"></h2><button type="button" class="tool compact" id="add-group">추가</button></div>
+      <div id="period-controls" class="period-controls" hidden>
+        <label for="period">기준월</label>
+        <select id="period"></select>
+        <button type="button" id="add-period" class="tool compact">＋ 새 월</button>
+      </div>
+      <nav id="groups"></nav>
+    </aside>
+    <main>
+      <div class="heading">
+        <div><h1>업체 품목 마진율 계산기</h1><p id="page-description"></p></div>
+        <div class="actions print-hidden">
+          <button type="button" class="tool" id="print" disabled>인쇄 · PDF</button>
+          <button type="button" class="tool" id="backup" disabled>백업</button>
+          <button type="button" class="tool" id="restore" disabled>불러오기</button>
+          <input type="file" id="backup-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="alert" id="message" role="status" hidden></div>
+      <div id="metrics" class="metrics"></div>
+      <section class="panel" aria-label="상세 항목">
+        <div class="panel-heading">
+          <div class="panel-title"><h2 id="group-title"></h2><small id="group-detail"></small></div>
+          <div class="actions print-hidden">
+            <button class="tool compact" type="button" id="edit-group" disabled>관리</button>
+            <button class="tool primary" type="button" id="add-item" disabled>＋ 추가</button>
+          </div>
+        </div>
+        <div class="toolbar print-hidden" id="toolbar">
+          <input type="search" id="query" placeholder="품명 또는 비고 검색" aria-label="검색" autocomplete="off">
+          <label id="status-control" hidden>발급여부 <select id="status-filter"></select></label>
+          <button type="button" id="export-csv" class="tool" disabled>CSV 저장</button>
+          <button type="button" id="reload" class="tool" hidden>최신 장부</button>
+        </div>
+        <div id="table" class="table-scroll"></div>
+      </section>
+      <p class="footnote" id="footnote"></p>
+    </main>
+  </div>
+  <dialog id="edit-dialog" aria-labelledby="dialog-title">
+    <form id="edit-form">
+      <header class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" id="close-dialog" class="tool compact" aria-label="닫기">×</button></header>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <p id="dialog-error" role="alert" class="form-error" hidden></p>
+      <footer class="dialog-actions"><button type="button" id="cancel-dialog" class="tool">취소</button><button class="tool primary" type="submit" id="submit-dialog">저장</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
